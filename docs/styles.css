@@ -563,7 +563,10 @@ figcaption svg { width: 1.32em; color: var(--orange); flex: none }
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
 }
-.gate-grid li {
+.gate-grid li { display: flex }
+.gate-card {
+  width: 100%;
+  text-align: left;
   padding: 14px 16px;
   border-radius: 12px;
   background: var(--stone);
@@ -571,7 +574,54 @@ figcaption svg { width: 1.32em; color: var(--orange); flex: none }
   display: flex;
   flex-direction: column;
   gap: 6px;
+  transition: box-shadow .16s ease, transform .16s ease;
 }
+button.gate-card:hover {
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--ink) 22%, transparent), 0 6px 18px -10px #0004;
+  transform: translateY(-1px);
+}
+.gate-proof-cue {
+  margin-top: auto;
+  padding-top: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+}
+button.gate-card:hover .gate-proof-cue { color: var(--ink) }
+.gate-proof {
+  margin: auto;
+  padding: 0;
+  border: 0;
+  width: min(92vw, 1080px);
+  max-height: 88dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border-radius: 16px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: var(--shadow), 0 0 0 1px color-mix(in oklab, var(--ink) 14%, transparent);
+}
+.gate-proof::backdrop {
+  background: rgba(0, 0, 0, .62);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+.gate-proof figcaption {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 12px 16px;
+  background: var(--paper);
+  border-bottom: 1px solid color-mix(in oklab, var(--ink) 10%, transparent);
+  font: 500 13px/1.3 var(--mono);
+  color: var(--ink);
+  text-align: left;
+}
+.gate-proof figcaption .button { font: 500 13px/1 var(--sans); padding: .45em .85em }
+.gate-proof img { width: 100%; height: auto; display: block }
 .gate-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px }
 .gate-top strong { font-size: 14px; font-weight: 600; letter-spacing: -.01em }
 .gate-pass {

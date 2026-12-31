@@ -186,48 +186,101 @@
         </div>
         <ul class="gate-grid">
           <li>
-            <div class="gate-top">
-              <strong>Sannysoft</strong>
-              <span class="gate-pass" data-i18n="gate.sannyBadge">✓ Clean</span>
-            </div>
-            <p data-i18n="gate.sannyDesc">0 warnings · 0 failed rows on bot.sannysoft.com</p>
+            <button type="button" class="gate-card" popovertarget="proof-sannysoft">
+              <div class="gate-top">
+                <strong>Sannysoft</strong>
+                <span class="gate-pass" data-i18n="gate.sannyBadge">✓ 58 / 58 Clean</span>
+              </div>
+              <p data-i18n="gate.sannyDesc">0 warnings · 0 failed rows on bot.sannysoft.com</p>
+              <span class="gate-proof-cue" data-i18n="gate.viewShot">View screenshot ↗</span>
+            </button>
           </li>
           <li>
-            <div class="gate-top">
-              <strong>Rebrowser</strong>
-              <span class="gate-pass" data-i18n="gate.rebrowserBadge">✓ 15 / 15 Green</span>
-            </div>
-            <p data-i18n="gate.rebrowserDesc">0 red · 0 yellow · runtimeEnableLeak, headless &amp; nativeTampering green</p>
+            <button type="button" class="gate-card" popovertarget="proof-rebrowser">
+              <div class="gate-top">
+                <strong>Rebrowser</strong>
+                <span class="gate-pass" data-i18n="gate.rebrowserBadge">✓ 15 / 15 Green</span>
+              </div>
+              <p data-i18n="gate.rebrowserDesc">0 red · 0 yellow · runtimeEnableLeak, headless &amp; nativeTampering green</p>
+              <span class="gate-proof-cue" data-i18n="gate.viewShot">View screenshot ↗</span>
+            </button>
           </li>
           <li>
-            <div class="gate-top">
-              <strong>Device &amp; Browser Info</strong>
-              <span class="gate-pass">✓ isBot: false</span>
-            </div>
-            <p data-i18n="gate.dabiDesc">Clean human verdict on are_you_a_bot · 0 automation flags</p>
+            <button type="button" class="gate-card" popovertarget="proof-dabi">
+              <div class="gate-top">
+                <strong>Device &amp; Browser Info</strong>
+                <span class="gate-pass">✓ isBot: false</span>
+              </div>
+              <p data-i18n="gate.dabiDesc">Clean human verdict on are_you_a_bot · 0 automation flags</p>
+              <span class="gate-proof-cue" data-i18n="gate.viewShot">View screenshot ↗</span>
+            </button>
           </li>
           <li>
-            <div class="gate-top">
-              <strong>CreepJS</strong>
-              <span class="gate-pass">✓ 0% Headless · 0% Stealth</span>
-            </div>
-            <p data-i18n="gate.creepDesc">ServiceWorker UA &amp; userAgentData report genuine Google Chrome 159</p>
+            <button type="button" class="gate-card" popovertarget="proof-creepjs">
+              <div class="gate-top">
+                <strong>CreepJS</strong>
+                <span class="gate-pass">✓ 0% Headless · 0% Stealth</span>
+              </div>
+              <p data-i18n="gate.creepDesc">ServiceWorker UA &amp; userAgentData report genuine Google Chrome 159</p>
+              <span class="gate-proof-cue" data-i18n="gate.viewShot">View screenshot ↗</span>
+            </button>
           </li>
           <li>
-            <div class="gate-top">
-              <strong>BrowserLeaks</strong>
-              <span class="gate-pass">✓ Google Chrome · Desktop</span>
-            </div>
-            <p data-i18n="gate.leaksDesc">HTTP Sec-CH-UA, background tabs, Dedicated &amp; Shared Workers aligned</p>
+            <button type="button" class="gate-card" popovertarget="proof-clienthints">
+              <div class="gate-top">
+                <strong>BrowserLeaks</strong>
+                <span class="gate-pass">✓ Google Chrome · Desktop</span>
+              </div>
+              <p data-i18n="gate.leaksDesc">HTTP Sec-CH-UA, background tabs, Dedicated &amp; Shared Workers aligned</p>
+              <span class="gate-proof-cue" data-i18n="gate.viewShot">View screenshot ↗</span>
+            </button>
           </li>
           <li>
-            <div class="gate-top">
-              <strong data-i18n="gate.hwTitle">Hardware &amp; Geo</strong>
-              <span class="gate-pass">✓ Touch ID · Widevine · P3</span>
+            <div class="gate-card gate-card-static">
+              <div class="gate-top">
+                <strong data-i18n="gate.hwTitle">Hardware &amp; Geo</strong>
+                <span class="gate-pass">✓ Touch ID · Widevine · P3</span>
+              </div>
+              <p data-i18n="gate.hwDesc">webdriver false · 5-context timezone sync · 0 non-proxied WebRTC UDP</p>
             </div>
-            <p data-i18n="gate.hwDesc">webdriver false · 5-context timezone sync · 0 non-proxied WebRTC UDP</p>
           </li>
         </ul>
+
+        <figure class="gate-proof" id="proof-sannysoft" popover aria-label="Sannysoft verification screenshot">
+          <figcaption>
+            <span>Sannysoft · Chrome 159.0.8154.108 · 58/58</span>
+            <button type="button" class="button" popovertarget="proof-sannysoft" popovertargetaction="hide" data-i18n="gate.close">Close ×</button>
+          </figcaption>
+          <img loading="lazy" decoding="async" width="1440" height="727" src="./assets/botcheck-sannysoft.webp" alt="Sannysoft test results for genuine Chrome 159">
+        </figure>
+        <figure class="gate-proof" id="proof-rebrowser" popover aria-label="Rebrowser verification screenshot">
+          <figcaption>
+            <span>Rebrowser · Chrome 159.0.8154.108 · 0 red · 15 green</span>
+            <button type="button" class="button" popovertarget="proof-rebrowser" popovertargetaction="hide" data-i18n="gate.close">Close ×</button>
+          </figcaption>
+          <img loading="lazy" decoding="async" width="1440" height="3458" src="./assets/botcheck-rebrowser.webp" alt="Rebrowser test results for genuine Chrome 159">
+        </figure>
+        <figure class="gate-proof" id="proof-dabi" popover aria-label="DeviceAndBrowserInfo verification screenshot">
+          <figcaption>
+            <span>DeviceAndBrowserInfo · Chrome 159.0.8154.108 · You are human</span>
+            <button type="button" class="button" popovertarget="proof-dabi" popovertargetaction="hide" data-i18n="gate.close">Close ×</button>
+          </figcaption>
+          <img loading="lazy" decoding="async" width="1440" height="727" src="./assets/botcheck-dabi.webp" alt="DeviceAndBrowserInfo test results for genuine Chrome 159">
+        </figure>
+        <figure class="gate-proof" id="proof-creepjs" popover aria-label="CreepJS verification screenshot">
+          <figcaption>
+            <span>CreepJS · Chrome 159.0.8154.108 · 0% headless · 0% stealth</span>
+            <button type="button" class="button" popovertarget="proof-creepjs" popovertargetaction="hide" data-i18n="gate.close">Close ×</button>
+          </figcaption>
+          <img loading="lazy" decoding="async" width="1440" height="727" src="./assets/botcheck-creepjs.webp" alt="CreepJS test results for genuine Chrome 159">
+        </figure>
+        <figure class="gate-proof" id="proof-clienthints" popover aria-label="BrowserLeaks Client Hints verification screenshot">
+          <figcaption>
+            <span>BrowserLeaks Client Hints · Chrome 159.0.8154.108</span>
+            <button type="button" class="button" popovertarget="proof-clienthints" popovertargetaction="hide" data-i18n="gate.close">Close ×</button>
+          </figcaption>
+          <img loading="lazy" decoding="async" width="1440" height="727" src="./assets/botcheck-clienthints.webp" alt="BrowserLeaks Client Hints test results for genuine Chrome 159">
+        </figure>
       </div>
     </section>
 
