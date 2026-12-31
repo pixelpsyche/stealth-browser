@@ -2,17 +2,16 @@
   // The HTML is the English source, including when scripts are disabled.
   const zh = {
     skip: '跳至正文', 'nav.arch': '架构', 'nav.agents': '智能体', 'nav.compare': '对比',
-    'nav.download': '下载', 'nav.github': 'GitHub',
-    'hero.titleMain': '认识 Stealth Pilot。',
-    'hero.titleMuted': '为 AI 智能体打造的隐形原生浏览器。',
-    'hero.ctaDownload': '下载', 'hero.ctaGithub': 'GitHub',
-    mac: 'Apple 芯片 Mac', chrome: '原版 Chrome', display: '虚拟显示器', idle: '空闲 0 MB',
-    'demo.link': '观看演示 ↗',
-    'demo.takeoverBadge': 'Chrome 已移至主屏幕',
-    'demo.takeoverNote': '自动化已暂停，可完成登录、双重验证或 Touch ID 通行密钥验证。',
-    'intro.title': 'Stealth Pilot 让原版 Google Chrome 运行在一块只有 Mac 看得见的屏幕上。',
-    'intro.body': '智能体打开标签页、填写表单、测试结账流程时，你可以继续在编辑器里工作。从菜单栏查看进度，需要 Touch ID 时将 Chrome 移到桌面，验证后再送回虚拟屏。',
-    'intro.extra': '也可以右键选择在实时预览中直接接管。',
+    'nav.download': '下载', 'nav.docs': '文档',
+    'hero.titleMain': 'AI 智能体的', 'hero.titleEnd': '专属 Chrome',
+    'hero.sub': '让原版 Chrome 在 Mac 的虚拟显示器上运行。从菜单栏查看智能体的进度，需要时随时接管。',
+    'hero.ctaDownload': '下载 Mac 版', 'hero.ctaGithub': 'GitHub',
+    'hero.meta': 'Apple 芯片　·　免费开源',
+    'hero.try': '试一试，切换配置或点击「Show on Desktop」将 Chrome 移到桌面。',
+    'agents.compatible': '支持以下工具',
+    'intro.title': '专注手头的工作。',
+    'intro.body': 'Stealth Pilot 让原版 Google Chrome 在虚拟显示器上运行。将监控窗口置顶，无需离开编辑器就能看到智能体的操作。',
+    'intro.extra': '需要 Touch ID 时，将 Chrome 移到桌面。也可以右键点击「Show on Desktop」，直接在预览中接管。',
     'local.title': '一台 Mac，共享一块 ', 'local.end': '。',
     'local.sub': '每个配置都有独立的 Chrome 会话。多个会话共享同一块离屏视网膜显示器，编辑器始终保留输入焦点。',
     'local.pool': '共享虚拟显示池',
@@ -26,13 +25,13 @@
     'script.tab5': '人工接管，完成双重验证或通行密钥登录。', 'script.tab6': '保存标签页，内存占用归零。',
     'script.sub': '每个配置都有独立的 Unix 套接字。修改页面的命令按顺序执行。',
     'script.docs': '命令行文档 →', 'script.copy': '复制 CLAUDE.md',
-    'pair1.title': '一个菜单栏，查看所有配置。',
-    'pair1.body': '查看谁在操作 Chrome，固定实时预览，或在终端中观察。用 sb ps 查询标签页、内存、地区和网址。',
+    'pair1.title': '每个账号，独立配置。',
+    'pair1.body': '分别设置代理、语言和窗口大小。时区可根据 IP 地址自动调整，也可手动指定。',
     menu: '菜单栏', float: '悬浮窗', watch: '终端监看',
-    'pair2.title': 'Chrome 保留 Google 原始签名（EQHXZ8M8AV）。',
+    'pair2.title': 'Chrome 保留 Google 原始签名。',
     'pair2.body': '用 Touch ID 验证 iCloud 钥匙串中的通行密钥。空闲三分钟后，Stealth Pilot 保存标签页并关闭浏览器与守护进程。',
     'pair2.idle': '下一条命令到来前，内存占用为 0 MB。',
-    'caps.title': '不同账号，各自独立。',
+    'caps.title': '多个会话并行运行。',
     'caps.body': '一个智能体在某个地区测试结账，另一个可以同时在其他地区测试登录。每个配置的凭据、浏览器数据和网络设置都独立保存在 Mac 上。',
     'caps.c1Title': '原生引擎守卫',
     'caps.c1Body': '守护进程崩溃时，kqueue 看门狗只清理对应的 Chrome 进程，其他配置和共享显示器继续运行。',
@@ -51,56 +50,444 @@
     'cmp.r5b': '需要有界面会话或自定义工具', 'cmp.r5c': '存在远程中继延迟',
     'cmp.r6k': '空闲内存与隐私', 'cmp.r6a': '自动休眠至 0 MB · 本地运行 · MIT 开源',
     'cmp.r6b': '取决于进程生命周期', 'cmp.r6c': '远端会话，按服务商方案计费',
-    'cmp.demoCaption': '首条命令在虚拟屏上启动 Chrome，ScreenCaptureKit 将实时画面传到菜单栏。',
     'cta.title': '为你的智能体下载新浏览器。',
     'foot.brand': 'Stealth Pilot · MIT 许可证 · Apple 芯片 Mac',
     'foot.releases': '版本发布', 'foot.docs': '完整文档', 'foot.issues': '问题反馈',
   };
 
   const $ = selector => document.querySelector(selector);
-  const nav = $('#floating-nav');
-  function updateNav() {
-    const hidden = window.scrollY <= 140;
-    if (nav.inert !== hidden) nav.inert = hidden;
-  }
-  window.addEventListener('scroll', updateNav, { passive: true });
-  updateNav();
-
-  // Reuse the same page in the monitor, desktop handoff and watch views.
-  document.querySelectorAll('[data-browser]').forEach((host, index) => {
-    const view = $('.viewport .dashboard').cloneNode(true);
-    const id = 'tint-' + index;
-    view.querySelector('linearGradient').id = id;
-    view.querySelector('[fill^="url"]').setAttribute('fill', 'url(#' + id + ')');
-    host.append(view);
-  });
-
-  const hero = $('.hero');
-  const toggle = $('#demo-toggle-btn');
-  let human = false;
   let chinese = false;
   const localize = (en, cn) => chinese ? cn : en;
-  function renderDemo() {
-    hero.dataset.mode = human ? 'takeover' : 'virtual';
-    toggle.setAttribute('aria-pressed', String(human));
-    toggle.textContent = human ? localize('Release', '交还后台') : localize('Show on Desktop', '显示到桌面');
-    $('#mon-status-text').textContent = human ? localize('Human Takeover', '人工接管') : localize('Virtual Display', '虚拟显示器');
-    $('.caller-command').textContent = human ? localize('Paused · sb show', '已暂停 · sb show') : '⚡︎ Claude Code · sb snapshot';
-    $('.handoff').setAttribute('aria-hidden', String(!human));
-    $('.screen-name').textContent = human ? 'Main screen' : 'Offscreen';
-    // Illustrative process readings for the two states of this local demo.
-    const memory = human ? 346 : 312;
-    const total = memory + 284;
-    $('.footprint').textContent = memory + ' MB';
-    $('.usage').textContent = total + ' MB';
-    $('.meter').style.setProperty('--usage', total / 4096);
-    $('.event').textContent = human ? 'Desktop handoff' : 'Snapshot ready';
-    $('.handoff-line').textContent = human ? 'On desktop · automation paused' : 'Ready for desktop handoff';
+  const desktop = $('.desktop');
+  const host = $('#monitor');
+  const engine = $('.engine');
+  const status = $('#status');
+  const inside = selector => host.querySelector(selector);
+  const template = id => $(id).content.firstElementChild.cloneNode(true);
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  function arrive(element) {
+    if (reduced.matches || !element.animate) return;
+    element.animate([
+      { opacity: .3, transform: 'translateY(4px) scale(.97)' },
+      { opacity: 1, transform: 'none' },
+    ], { duration: 330, easing: 'cubic-bezier(.2,1.3,.4,1)' });
   }
-  toggle.addEventListener('click', () => {
-    human = !human;
-    renderDemo();
+
+  // Illustrative sessions. No commands, credentials or profile data leave the page.
+  const profiles = [
+    { name: 'default', region: 'Seattle, US', active: true, memory: 312, agent: 'Claude Code',
+      site: 'Orbit', title: 'Overview', color: '#5459eb', values: ['$48,252', '1,284', '+18.6%'],
+      graph: 'M0 66 15 53 26 59 43 41 56 47 72 39 86 44 102 26 119 40 131 36 145 47 165 28 174 34 194 14 208 26 221 21 232 29 248 15 259 19 270 4' },
+    { name: 'work', region: 'London, GB', memory: 284, agent: 'Codex CLI',
+      site: 'Atlas', title: 'Reports', color: '#00846f', values: ['$21,493', '826', '+7.2%'],
+      graph: 'M0 45 22 48 46 18 63 36 85 27 97 32 120 62 130 50 153 57 182 31 199 45 212 31 228 36 253 9 270 19' },
+    { name: 'jp-shop', region: 'Tokyo, JP', memory: 306,
+      site: 'Nori', title: 'Orders', color: '#e45c29', values: ['¥126,500', '312', '+9.7%'],
+      graph: 'M0 68 10 58 28 70 44 48 63 60 87 32 111 42 128 27 155 45 169 38 181 46 197 42 216 13 227 20 242 7 260 18 270 10' },
+  ];
+  let current = profiles[0];
+  let virtual = false;
+  const manual = p => Boolean(p.desktop || (virtual && p === current));
+  const state = p => manual(p) ? 'manual' : p.asleep ? 'sleeping' : p.agent ? 'working' : 'idle';
+  const domain = p => p.site.toLowerCase() + '.example';
+  function browser(p) {
+    const view = template('#browser-view');
+    const find = selector => view.querySelector(selector);
+    view.style.setProperty('--chart', p.color);
+    find('.tab-title').textContent = p.title;
+    find('.address span').textContent = '☷　' + domain(p) + '/' + p.title.toLowerCase();
+    find('.sidebar b').textContent = p.site;
+    find('.overview strong').textContent = p.title;
+    for (const row of view.querySelectorAll('.sidebar span')) {
+      row.classList.toggle('current', row.textContent.endsWith(p.title));
+    }
+    ['Revenue', 'Orders', 'Growth'].forEach((key, index) => {
+      const metric = document.createElement('span');
+      const value = document.createElement('strong');
+      value.textContent = p.values[index];
+      metric.append(key, value);
+      find('.metrics').append(metric);
+    });
+    find('.graph b').textContent = p.title === 'Orders' ? 'Orders' : 'Revenue';
+    find('.graph path').setAttribute('d', p.graph + 'V80H0Z');
+    find('.graph path + path').setAttribute('d', p.graph);
+    return view;
+  }
+
+  host.append($('#monitor-view').content.cloneNode(true));
+  const action = inside('.action button');
+  const pin = inside('.pin');
+  const gear = inside('.gear');
+  const placeholder = inside('.placeholder');
+  const activity = inside('.activity button');
+  const pinLabel = 'Pin as Floating Window';
+  const unpinLabel = 'Unpin to Menu Bar';
+  const virtualLabel = 'Take Over on Virtual Display';
+  const desktopLabel = 'Show on Desktop';
+  const hint = action.title;
+
+  function addTab(p) {
+    const button = document.createElement('button');
+    button.title = 'Right-click for profile actions';
+    button.innerHTML = '<i></i><span></span>';
+    button.onclick = () => {
+      if (p === current) return;
+      current = p;
+      render();
+      if (placeholder.hidden) arrive(inside('.feed'));
+      arrive(inside('.caller'));
+      arrive($('.shell dl'));
+    };
+    button.oncontextmenu = event => {
+      event.preventDefault();
+      popup(button, [
+        ...(!manual(p) ? [[virtualLabel, () => takeVirtual(p)], null] : []),
+        ['Edit…'], ['Clone…'], ['Delete…'], null,
+        p.asleep ? ['Wake / Start', () => wake(p)] : ['Stop', () => stop(p)],
+        ['Set Active Default', p.active ? null : () => setDefault(p)],
+      ]);
+    };
+    inside('.profiles').append(button);
+    p.tab = button;
+  }
+  function renderTab(p) {
+    const label = p.tab.querySelector('span');
+    label.textContent = p.name + (p.active ? ' ★' : '');
+    const geo = document.createElement('small');
+    geo.textContent = p.region;
+    label.append(geo);
+    p.tab.dataset.state = state(p);
+    p.tab.setAttribute('aria-pressed', String(p === current));
+    p.tab.setAttribute('aria-label', [label.firstChild.textContent, p.region, state(p)].join(', '));
+  }
+
+  // The status item reports the highest-priority state across *all* profiles.
+  function renderStatus() {
+    const active = profiles.find(p => state(p) === 'working');
+    const sleeping = profiles.every(p => p.asleep);
+    const takeover = profiles.some(manual);
+    const icon = takeover ? 'hand' : active ? 'bolt' : 'north';
+    const label = takeover ? 'Takeover' : active?.agent || '';
+    const description = sleeping ? 'Sleeping' : label || 'Browser Running';
+    status.querySelector('use').setAttribute('href', '#' + icon);
+    status.classList.toggle('sleeping', sleeping);
+    status.querySelector('b').textContent = label;
+    status.setAttribute('aria-label', 'Stealth Pilot · ' + description);
+  }
+  function renderCaller(p) {
+    const [icon, title, workspace, detail] = {
+      manual: ['hand', 'Human Takeover', '', 'Manual input active — automation paused'],
+      working: ['bolt', p.agent, workspaceName(p), 'snapshot'],
+      idle: ['terminal', 'Idle', '', '1 open tab(s)'],
+      sleeping: ['moon', 'Sleeping', '', 'Starts on demand'],
+    }[state(p)];
+    inside('.caller use').setAttribute('href', '#' + icon);
+    inside('.caller b').textContent = title;
+    inside('.caller code').hidden = !workspace;
+    inside('.caller code').textContent = workspace;
+    inside('.caller span').textContent = detail;
+    inside('.caller small').hidden = Boolean(p.asleep);
+    const history = inside('.history');
+    history.replaceChildren();
+    if (p.asleep || !p.agent) {
+      history.textContent = 'No commands recorded in this session yet.';
+      return;
+    }
+    for (const [time, summary, ms] of [['09:41:05', 'text h1', 28], ['09:41:03', 'open https://' + domain(p), 642]]) {
+      const row = document.createElement('div');
+      row.innerHTML = '<i></i><time></time><b></b><code></code><span></span>';
+      row.querySelector('time').textContent = time;
+      row.querySelector('b').textContent = p.agent;
+      row.querySelector('code').textContent = '[' + workspaceName(p) + '] ' + summary;
+      row.querySelector('span').textContent = ms + 'ms';
+      history.append(row);
+    }
+  }
+  function workspaceName(p) {
+    return p.site.toLowerCase();
+  }
+  function render() {
+    const p = current;
+    const controlled = manual(p);
+    profiles.forEach(renderTab);
+    renderStatus();
+    renderCaller(p);
+    host.dataset.state = state(p);
+    if (host.classList.contains('virtual') !== virtual) {
+      host.classList.toggle('virtual', virtual);
+      arrive(host);
+    }
+    engine.disabled = virtual;
+    inside('.feed').replaceChildren(browser(p));
+    placeholder.hidden = !p.desktop && !p.asleep;
+    if (!placeholder.hidden) {
+      placeholder.querySelector('use').setAttribute('href', p.asleep ? '#moon' : '#hand');
+      placeholder.querySelector('b').textContent = p.asleep ? 'Profile Sleeping' : 'Browser Window on Main Screen';
+      placeholder.querySelector('span').textContent = p.asleep ? 'Wake this profile here or open a page with the sb command.' : 'Automation paused for manual login, 2FA, or QR Passkey.';
+      placeholder.querySelector('button').textContent = p.asleep ? 'Wake Browser' : 'Release';
+      arrive(placeholder);
+    }
+    inside('.action span').textContent = virtual ? 'Move into the preview to control Chrome' : controlled ? 'You have control' : 'Stealth Pilot has control';
+    action.textContent = controlled ? 'Release' : desktopLabel;
+    action.title = controlled ? 'Return control to the Agent' : hint;
+    action.setAttribute('aria-pressed', String(controlled));
+
+    const visible = p.desktop ? p : profiles.find(item => item.desktop);
+    desktop.classList.toggle('show-chrome', Boolean(visible));
+    if (visible) $('.onscreen').replaceChildren(browser(visible));
+    $('.menubar strong').textContent = visible ? 'Chrome' : 'Terminal';
+    $('.shell .url').textContent = domain(p);
+    $('.shell .page-name').textContent = p.title;
+    $('.shell .profile').textContent = p.name + (p.active ? ' ★' : '');
+    $('.shell .region').textContent = p.region || '—';
+    $('.shell .event').textContent = controlled ? 'Automation paused' : p.asleep ? 'Profile Sleeping' : 'Snapshot ready';
+    const display = p.asleep ? 'Sleeping' : p.desktop ? 'Main screen' : virtual ? 'Manual input' : 'Offscreen';
+    const memory = (p.asleep ? 0 : p.memory + (p.desktop ? 34 : 0)) + ' MB';
+    $('.shell .display').textContent = display;
+    $('.shell .memory').textContent = memory;
+    $('#announcement').textContent = [p.name, p.region, display, memory, inside('.action span').textContent].join(', ');
+  }
+  function setDefault(p) {
+    profiles.forEach(item => { item.active = item === p; });
+    render();
+  }
+  function stop(p) {
+    p.asleep = true;
+    p.desktop = false;
+    render();
+  }
+  function wake(p) {
+    p.asleep = false;
+    render();
+  }
+  function takeVirtual(p) {
+    current = p;
+    virtual = true;
+    wake(p);
+    action.focus({ preventScroll: true });
+  }
+  function showDesktop(show) {
+    virtual = false;
+    current.desktop = show;
+    wake(current);
+    action.focus({ preventScroll: true });
+  }
+  action.onclick = () => showDesktop(!manual(current));
+  placeholder.querySelector('button').onclick = () => showDesktop(false);
+  inside('.action').oncontextmenu = event => {
+    event.preventDefault();
+    if (current.desktop) return;
+    popup(action, [virtual ? [desktopLabel, () => showDesktop(true)] : [virtualLabel, () => takeVirtual(current)]]);
+  };
+  inside('.viewport').onpointerenter = () => {
+    if (virtual) inside('.action span').textContent = 'Chrome active · Move to an edge to exit';
+  };
+  inside('.viewport').onpointerleave = () => {
+    if (virtual) inside('.action span').textContent = 'Move into the preview to control Chrome';
+  };
+  activity.onclick = () => {
+    const history = inside('.history');
+    history.hidden = !history.hidden;
+    activity.setAttribute('aria-expanded', String(!history.hidden));
+    if (!history.hidden) arrive(history);
+  };
+
+  function toggleMonitor() {
+    if (virtual || inside('.sheet')) return;
+    closePopup();
+    host.inert = !host.inert;
+    status.setAttribute('aria-expanded', String(!host.inert));
+    if (host.inert) status.focus({ preventScroll: true });
+  }
+  status.onclick = toggleMonitor;
+  inside('.utility button').onclick = () => virtual ? showDesktop(false) : toggleMonitor();
+  desktop.addEventListener('click', event => {
+    if (!host.inert && !host.classList.contains('pinned') && !event.composedPath().includes(host) && !event.composedPath().includes(status)) toggleMonitor();
   });
+  function setPinned(pinned) {
+    host.classList.toggle('pinned', pinned);
+    pin.title = pinned ? unpinLabel : pinLabel;
+    pin.setAttribute('aria-label', pin.title);
+    arrive(host);
+  }
+  pin.onclick = () => setPinned(!host.classList.contains('pinned'));
+  engine.onclick = () => {
+    if (inside('.sheet')) return;
+    closePopup();
+    if (host.inert) toggleMonitor();
+    setPinned(true);
+    pin.focus({ preventScroll: true });
+  };
+
+  const titlebar = inside('.utility');
+  let drag;
+  titlebar.onpointerdown = event => {
+    if (event.target !== titlebar || event.button !== 0) return;
+    const rect = host.getBoundingClientRect();
+    drag = { x: event.clientX - rect.left, y: event.clientY - rect.top };
+    titlebar.setPointerCapture(event.pointerId);
+  };
+  titlebar.onlostpointercapture = () => { drag = null; };
+  titlebar.onpointermove = event => {
+    if (!drag) return;
+    const bounds = desktop.getBoundingClientRect();
+    const x = Math.min(bounds.width - host.offsetWidth, Math.max(0, event.clientX - bounds.left - drag.x));
+    const y = Math.min(bounds.height - host.offsetHeight, Math.max(status.offsetHeight, event.clientY - bounds.top - drag.y));
+    host.style.setProperty('--x', x - host.offsetLeft + 'px');
+    host.style.setProperty('--y', y - host.offsetTop + 'px');
+  };
+  window.addEventListener('resize', () => {
+    host.style.removeProperty('--x');
+    host.style.removeProperty('--y');
+  });
+
+  // Only actions that can be demonstrated locally are enabled.
+  let opener;
+  function closePopup() {
+    inside('.popup')?.remove();
+    gear.setAttribute('aria-expanded', 'false');
+  }
+  function popup(button, entries) {
+    closePopup();
+    opener = button;
+    const menu = document.createElement('div');
+    menu.className = button === action ? 'popup context' : 'popup';
+    for (const entry of entries) {
+      if (!entry) {
+        menu.append(document.createElement('hr'));
+        continue;
+      }
+      const [label, run] = entry;
+      const item = document.createElement('button');
+      item.textContent = label;
+      item.disabled = !run;
+      item.onclick = () => {
+        closePopup();
+        button.focus({ preventScroll: true });
+        run();
+      };
+      menu.append(item);
+    }
+    host.append(menu);
+    gear.setAttribute('aria-expanded', String(button === gear));
+    arrive(menu);
+    menu.querySelector(':enabled')?.focus({ preventScroll: true });
+  }
+  host.addEventListener('click', event => {
+    if (!event.target.closest('.popup,.gear')) closePopup();
+  });
+  function checkKernel() {
+    const check = inside('.check');
+    check.disabled = true;
+    check.textContent = 'Checking…';
+    inside('.verified').hidden = true;
+    setTimeout(() => {
+      check.textContent = 'Check';
+      check.disabled = false;
+      inside('.verified').hidden = false;
+      arrive(inside('.verified'));
+    }, 650);
+  }
+  inside('.check').onclick = checkKernel;
+  gear.onclick = () => {
+    if (inside('.popup')) return closePopup();
+    popup(gear, [
+      ['Re-link sb CLI (/usr/local/bin/sb)'], ['Set as Default Web Browser'], ['Open Profiles & Data Folder'], null,
+      ['Reinstall Chrome Kernel'], ['Verify Chrome Kernel Integrity', checkKernel], ['Uninstall Chrome Kernel…'], null,
+      ['Check for Updates…'], ['✓ Automatically Check for Updates'], ['Version 2.2.0'], null,
+      ['Stop All Browsers (0 RAM)', () => {
+        for (const p of profiles) Object.assign(p, { asleep: true, desktop: false });
+        render();
+      }], ['Quit Stealth Pilot'],
+    ]);
+  };
+
+  function closeEditor() {
+    inside('.sheet').remove();
+    inside('.monitor-body').inert = false;
+    inside('.utility').inert = false;
+    inside('.create').focus({ preventScroll: true });
+  }
+  inside('.create').onclick = () => {
+    const sheet = document.createElement('div');
+    sheet.className = 'sheet';
+    sheet.setAttribute('role', 'dialog');
+    sheet.setAttribute('aria-label', 'Create Profile');
+    const form = template('#editor-view');
+    const { profile, geo, zone, active } = form.elements;
+    form.oninput = () => {
+      const invalid = !profile.validity.valid || profiles.some(p => p.name === profile.value);
+      form.querySelector('small').hidden = !profile.value || !profile.validity.patternMismatch;
+      form.querySelector('.blue').disabled = invalid;
+      const manualGeo = geo.value === 'manual';
+      zone.previousElementSibling.textContent = geo.value === 'auto' ? 'Detected from IP address' : 'System setting';
+      form.querySelectorAll('label span').forEach(span => {
+        span.hidden = manualGeo;
+        span.nextElementSibling.hidden = !manualGeo;
+      });
+    };
+    form.querySelector('button').onclick = closeEditor;
+    form.onsubmit = event => {
+      event.preventDefault();
+      const region = geo.value === 'off' ? '' : geo.value === 'manual' ? 'Manual · ' + zone.value : 'Seattle, US';
+      const p = { ...profiles[2], active: false, name: profile.value, region, desktop: false, asleep: true };
+      profiles.push(p);
+      addTab(p);
+      current = p;
+      closeEditor();
+      if (active.checked) setDefault(p);
+      else render();
+      p.tab.focus({ preventScroll: true });
+      inside('.profiles').scrollLeft = p.tab.offsetLeft;
+    };
+    inside('.monitor-body').inert = true;
+    inside('.utility').inert = true;
+    sheet.append(form);
+    host.append(sheet);
+    arrive(form);
+    profile.focus({ preventScroll: true });
+  };
+  desktop.addEventListener('keydown', event => {
+    if (event.key !== 'Escape') return;
+    if (inside('.sheet')) closeEditor();
+    else if (inside('.popup')) {
+      closePopup();
+      opener.focus();
+    } else if (virtual) showDesktop(false);
+    else if (!host.inert) toggleMonitor();
+  });
+
+  profiles.forEach(addTab);
+  render();
+
+  // Keep the architecture illustration independent of visitor actions in the hero.
+  const stage = $('.architecture-stage');
+  const illustration = stage.querySelector('.monitor');
+  illustration.replaceChildren(...host.cloneNode(true).children);
+  const watch = $('.terminal').cloneNode(true);
+  watch.className = 'window watch';
+  watch.querySelector('.titlebar').lastChild.textContent = 'sb watch --fps 6 --proto kitty';
+  const watchStatus = document.createElement('div');
+  watchStatus.className = 'watch-status';
+  watchStatus.textContent = '[sb watch] profile=default | tab 1/1 | Overview — https://orbit.example | q: quit';
+  watch.querySelector('.shell').replaceWith(watchStatus, browser(current));
+  watch.hidden = true;
+  stage.append(watch);
+  const views = document.querySelectorAll('[data-preview]');
+  for (const button of views) {
+    button.onclick = () => {
+      const mode = button.dataset.preview;
+      for (const item of views) item.setAttribute('aria-pressed', String(item === button));
+      illustration.classList.toggle('pinned', mode === 'float');
+      illustration.hidden = mode === 'watch';
+      watch.hidden = !illustration.hidden;
+      arrive(watch.hidden ? illustration : watch);
+    };
+  }
+  const exampleForm = template('#editor-view');
+  exampleForm.elements.profile.value = 'work';
+  exampleForm.querySelector('.blue').disabled = false;
+  $('.profile-stage').append(exampleForm);
 
   const labels = Array.from(document.querySelectorAll('[data-i18n]'), el => [el, el.textContent]);
   const switches = document.querySelectorAll('[data-lang-toggle]');
@@ -109,25 +496,23 @@
     document.documentElement.lang = chinese ? 'zh-CN' : 'en';
     for (const [el, original] of labels) el.textContent = localize(original, zh[el.dataset.i18n] ?? original);
     for (const button of switches) {
-      button.textContent = localize('中文', 'EN');
+      (button.querySelector('span') || button).textContent = localize('中文', 'EN');
       button.lang = localize('zh-CN', 'en');
       button.setAttribute('aria-label', localize('切换至中文', 'Switch to English'));
     }
-    $('#floating-nav').ariaLabel = localize('Floating navigation', '悬浮导航');
+    desktop.setAttribute('aria-label', localize('Interactive Mac desktop demo', 'Mac 桌面交互演示'));
     $('.nav-links').ariaLabel = localize('Primary sections', '主要章节');
     $('.footer-nav').ariaLabel = localize('Footer links', '页脚链接');
-    $('.demo-frame img').alt = localize('Stealth Pilot CLI and menu bar monitor demo', 'Stealth Pilot 命令行与菜单栏监控演示');
     const caskBtn = $('.cask-copy');
     if (caskBtn) caskBtn.setAttribute('aria-label', localize('Copy Homebrew Cask command', '复制 Homebrew Cask 安装命令'));
     $('#copy-feedback').textContent = '';
-    renderDemo();
   }
   for (const button of switches) {
     button.addEventListener('click', () => {
       const url = new URL(location.href);
       url.searchParams.set('lang', chinese ? 'en' : 'zh');
-      history.replaceState(null, '', url);
       applyLanguage(url.searchParams.get('lang'));
+      if (location.protocol !== 'file:') history.replaceState(null, '', url);
     });
   }
   applyLanguage(new URLSearchParams(location.search).get('lang') || navigator.language);
@@ -252,15 +637,4 @@
     });
   }
 
-  const views = document.querySelectorAll('[data-preview]');
-  for (const button of views) {
-    button.addEventListener('click', () => {
-      const mode = button.dataset.preview;
-      for (const item of views) item.setAttribute('aria-pressed', String(item === button));
-      $('.preview').dataset.view = mode;
-      $('.preview .titlebar > span:last-child').textContent = {
-        menu: 'Stealth Pilot', float: 'default ★  ·  app.example.com', watch: 'sb watch --fps 6 --proto ansi',
-      }[mode];
-    });
-  }
 })();
