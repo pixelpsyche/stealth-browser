@@ -4,7 +4,7 @@
 // zero-auth GitHub Release fallback mirror (--latest=false), and write browser/kernel/kernel-lock.json.
 //
 // Usage:
-//   node scripts/publish-kernel-release.mjs [--milestone 159.] [--repo nyaaorick/stealth-browser] [--chunk-mb 95] [--dry-run] [--no-install]
+//   node scripts/publish-kernel-release.mjs [--milestone 159.] [--repo pixelpsyche/stealth-browser] [--chunk-mb 95] [--dry-run] [--no-install]
 
 import { execFileSync } from 'node:child_process';
 import crypto from 'node:crypto';
@@ -27,7 +27,7 @@ import {
 
 function parseArgs(argv) {
   let milestonePrefix = '159.';
-  let repo = 'nyaaorick/stealth-browser';
+  let repo = 'pixelpsyche/stealth-browser';
   let chunkMb = 95;
   let dryRun = false;
   let noInstall = false;

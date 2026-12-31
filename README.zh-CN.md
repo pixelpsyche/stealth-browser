@@ -6,15 +6,15 @@
 
 **面向 AI Agent 的 macOS 原生浏览器引擎与菜单栏控制台 —— 让未经修改的官方正版 Google Chrome 运行在离屏虚拟显示器上，支持 ScreenCaptureKit 零注入实时预览、一键人工接管与空闲 0 MB 休眠。**
 
-[![Release](https://img.shields.io/github/v/release/nyaaorick/stealth-browser?style=flat-square&color=FF703D&labelColor=1B2029)](https://github.com/nyaaorick/stealth-browser/releases/latest)
-[![Apple Notarized](https://img.shields.io/badge/Apple-Notarized%20%26%20Stapled-1B2029?style=flat-square&labelColor=1B2029&color=1B2029)](https://github.com/nyaaorick/stealth-browser/releases/latest)
-[![Homebrew Cask](https://img.shields.io/badge/Homebrew-Cask-FF703D?style=flat-square&labelColor=1B2029)](https://github.com/nyaaorick/homebrew-tap)
-[![Platform](https://img.shields.io/badge/macOS-Apple%20Silicon-1B2029?style=flat-square&labelColor=1B2029)](https://github.com/nyaaorick/stealth-browser/releases/latest)
+[![Release](https://img.shields.io/github/v/release/pixelpsyche/stealth-browser?style=flat-square&color=FF703D&labelColor=1B2029)](https://github.com/pixelpsyche/stealth-browser/releases/latest)
+[![Apple Notarized](https://img.shields.io/badge/Apple-Notarized%20%26%20Stapled-1B2029?style=flat-square&labelColor=1B2029&color=1B2029)](https://github.com/pixelpsyche/stealth-browser/releases/latest)
+[![Homebrew Cask](https://img.shields.io/badge/Homebrew-Cask-FF703D?style=flat-square&labelColor=1B2029)](https://github.com/pixelpsyche/homebrew-tap)
+[![Platform](https://img.shields.io/badge/macOS-Apple%20Silicon-1B2029?style=flat-square&labelColor=1B2029)](https://github.com/pixelpsyche/stealth-browser/releases/latest)
 [![Engine](https://img.shields.io/badge/Engine-Genuine%20Chrome-1B2029?style=flat-square&labelColor=1B2029)](#核心架构)
 [![License](https://img.shields.io/badge/License-MIT-1B2029?style=flat-square&labelColor=1B2029)](./LICENSE)
-[![Stars](https://img.shields.io/github/stars/nyaaorick/stealth-browser?style=flat-square&color=1B2029&labelColor=1B2029)](https://github.com/nyaaorick/stealth-browser/stargazers)
+[![Stars](https://img.shields.io/github/stars/pixelpsyche/stealth-browser?style=flat-square&color=1B2029&labelColor=1B2029)](https://github.com/pixelpsyche/stealth-browser/stargazers)
 
-[下载 macOS DMG](https://github.com/nyaaorick/stealth-browser/releases/latest) · [Homebrew Cask](https://github.com/nyaaorick/homebrew-tap) · [官网](https://nyaaorick.github.io/stealth-browser/?lang=zh) · [快速上手](#快速上手) · [接入 AI Agent](#接入-ai-agent) · [核心架构](#核心架构) · [English](./README.md)
+[下载 macOS DMG](https://github.com/pixelpsyche/stealth-browser/releases/latest) · [Homebrew Cask](https://github.com/pixelpsyche/homebrew-tap) · [官网](https://pixelpsyche.github.io/stealth-browser/?lang=zh) · [快速上手](#快速上手) · [接入 AI Agent](#接入-ai-agent) · [核心架构](#核心架构) · [English](./README.md)
 
 <br />
 
@@ -49,7 +49,7 @@
 一行命令自动安装 **`Stealth Pilot.app`** 并链接 **`sb`** 命令行工具：
 
 ```sh
-brew install --cask nyaaorick/tap/stealth-pilot
+brew install --cask pixelpsyche/tap/stealth-pilot
 ```
 
 从 `/Applications` 打开 **Stealth Pilot**，在右上角 **齿轮菜单** 安装内核（或直接执行 `sb` 命令）即可自动从 Google Omaha / Release 镜像拉取并 SHA-256 校验官方原版 Google Chrome（`EQHXZ8M8AV`）。应用内置 **Sparkle 2** 自动更新（**齿轮菜单 → Check for Updates…**）。
@@ -64,7 +64,7 @@ sb stop          # 保存标签页并彻底退出至 0 MB 内存
 
 ### 方式二：直接下载 macOS DMG
 
-1. 从 [**GitHub Releases**](https://github.com/nyaaorick/stealth-browser/releases/latest) 下载最新版 DMG（`Stealth-Pilot-*-arm64.dmg` / `Stealth Pilot.dmg`）。
+1. 从 [**GitHub Releases**](https://github.com/pixelpsyche/stealth-browser/releases/latest) 下载最新版 DMG（`Stealth-Pilot-*-arm64.dmg` / `Stealth Pilot.dmg`）。
 2. 将 **`Stealth Pilot.app`** 拖入 `/Applications` 并启动菜单栏图标。
 3. 点击右上角 **齿轮菜单** → **Install sb CLI** 安装 `/usr/local/bin/sb`。
 
@@ -75,7 +75,7 @@ sb stop          # 保存标签页并彻底退出至 0 MB 内存
 需要 macOS Apple Silicon（`darwin/arm64`）、**Node.js >= 20**、**Xcode Command Line Tools**（`clang`、`swiftc`）以及 `/Applications/Google Chrome.app`。
 
 ```sh
-git clone https://github.com/nyaaorick/stealth-browser.git
+git clone https://github.com/pixelpsyche/stealth-browser.git
 cd stealth-browser
 npm install
 npm run sync-chrome -- --force   # 同步本机原版 Google Chrome.app 到 browser/kernel/engine.noindex/

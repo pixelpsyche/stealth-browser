@@ -23,25 +23,25 @@
   },
   "fallback": {
     "provider": "github-release",
-    "repo": "nyaaorick/stealth-browser",
+    "repo": "pixelpsyche/stealth-browser",
     "tag": "chrome-159.0.8154.108-darwin-universal",
     "chunkBytes": 99614720,
     "parts": [
       {
         "name": "GoogleChrome-159.0.8154.108.dmg.part00",
-        "url": "https://github.com/nyaaorick/stealth-browser/releases/download/chrome-159.0.8154.108-darwin-universal/GoogleChrome-159.0.8154.108.dmg.part00",
+        "url": "https://github.com/pixelpsyche/stealth-browser/releases/download/chrome-159.0.8154.108-darwin-universal/GoogleChrome-159.0.8154.108.dmg.part00",
         "size": 99614720,
         "sha256": "40f20d1eb905d64a761a1f183902d81b93e7917d2f119e7050bffeeb0bf4eb63"
       },
       {
         "name": "GoogleChrome-159.0.8154.108.dmg.part01",
-        "url": "https://github.com/nyaaorick/stealth-browser/releases/download/chrome-159.0.8154.108-darwin-universal/GoogleChrome-159.0.8154.108.dmg.part01",
+        "url": "https://github.com/pixelpsyche/stealth-browser/releases/download/chrome-159.0.8154.108-darwin-universal/GoogleChrome-159.0.8154.108.dmg.part01",
         "size": 99614720,
         "sha256": "ff90f41a7120ca540f9bb904c6d46242b5fd99e518a5cb9fdf48abc9b1e9a462"
       },
       {
         "name": "GoogleChrome-159.0.8154.108.dmg.part02",
-        "url": "https://github.com/nyaaorick/stealth-browser/releases/download/chrome-159.0.8154.108-darwin-universal/GoogleChrome-159.0.8154.108.dmg.part02",
+        "url": "https://github.com/pixelpsyche/stealth-browser/releases/download/chrome-159.0.8154.108-darwin-universal/GoogleChrome-159.0.8154.108.dmg.part02",
         "size": 91772886,
         "sha256": "d0098fef5cc6012bc28acf7b44d2b7ea8d1d2a0644bdd7433e9ece3ebc233a49"
       }

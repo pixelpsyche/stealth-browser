@@ -12,7 +12,7 @@ Thank you for your interest in contributing to **Stealth Pilot** (`stealth-brows
 ## Local Setup
 
 ```sh
-git clone https://github.com/nyaaorick/stealth-browser.git
+git clone https://github.com/pixelpsyche/stealth-browser.git
 cd stealth-browser
 npm install
 npm run sync-chrome -- --force

@@ -11,8 +11,8 @@ import { PKG_ROOT } from '../src/runtime.mjs';
 import { computeAppBuildVersion } from './build-macos-app.mjs';
 import { ensureSparkle } from './fetch-sparkle.mjs';
 
-const REPO = 'nyaaorick/stealth-browser';
-const TAP_REPO = 'nyaaorick/homebrew-tap';
+const REPO = 'pixelpsyche/stealth-browser';
+const TAP_REPO = 'pixelpsyche/homebrew-tap';
 const DEFAULT_NOTARY_PROFILES = ['StealthBrowser-Notary', 'macdrive-notary'];
 
 export function resolveDefaultNotaryProfile() {
@@ -60,7 +60,7 @@ export function renderAppcastXml({
 <rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" xmlns:dc="http://purl.org/dc/elements/1.1/">
   <channel>
     <title>Stealth Pilot Updates</title>
-    <link>https://nyaaorick.github.io/stealth-browser/</link>
+    <link>https://pixelpsyche.github.io/stealth-browser/</link>
     <description>Updates for Stealth Pilot.</description>
     <language>en</language>
     <item>
@@ -89,10 +89,10 @@ export function renderHomebrewCask({ version, sha256 }) {
   url "https://github.com/${REPO}/releases/download/v#{version}/Stealth-Pilot-#{version}-arm64.dmg"
   name "Stealth Pilot"
   desc "Invisible native Chrome browser runtime for AI agents"
-  homepage "https://nyaaorick.github.io/stealth-browser/"
+  homepage "https://pixelpsyche.github.io/stealth-browser/"
 
   livecheck do
-    url "https://nyaaorick.github.io/stealth-browser/appcast.xml"
+    url "https://pixelpsyche.github.io/stealth-browser/appcast.xml"
     strategy :sparkle, &:short_version
   end
 

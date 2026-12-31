@@ -14,8 +14,8 @@ Please **do not** open a public GitHub Issue for security vulnerabilities (such 
 
 Instead:
 
-1. Use **GitHub Private Vulnerability Reporting** on `nyaaorick/stealth-browser` (Security → Advisories → Report a vulnerability), or
-2. Contact the maintainer directly via the profile contact listed on GitHub (`@nyaaorick`) with:
+1. Use **GitHub Private Vulnerability Reporting** on `pixelpsyche/stealth-browser` (Security → Advisories → Report a vulnerability), or
+2. Contact the maintainer directly via the profile contact listed on GitHub (`@pixelpsyche`) with:
    - Affected component (`Stealth Pilot.app`, `sb` CLI, `src/daemon.mjs`, `src/kernel-fetch.mjs`, `native/engine-guard.m`, etc.)
    - Minimal reproduction steps or proof of concept
    - Expected vs. actual impact

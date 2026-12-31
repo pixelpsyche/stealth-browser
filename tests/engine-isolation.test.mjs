@@ -108,12 +108,12 @@ test('resolveBundledKernel rejects absolute paths, traversals, version drift, an
       primary: { urls: ['https://dl.google.com/release2/chrome/test/GoogleChrome-159.0.8154.108.dmg'] },
       fallback: {
         provider: 'github-release',
-        repo: 'nyaaorick/stealth-browser',
+        repo: 'pixelpsyche/stealth-browser',
         tag: 'chrome-159.0.8154.108-darwin-universal',
         parts: [
           {
             name: 'GoogleChrome-159.0.8154.108.dmg.part00',
-            url: 'https://github.com/nyaaorick/stealth-browser/releases/download/chrome-159.0.8154.108-darwin-universal/GoogleChrome-159.0.8154.108.dmg.part00',
+            url: 'https://github.com/pixelpsyche/stealth-browser/releases/download/chrome-159.0.8154.108-darwin-universal/GoogleChrome-159.0.8154.108.dmg.part00',
             size: 100,
             sha256: hexA,
           },

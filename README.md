@@ -6,15 +6,15 @@
 
 **An agent-first macOS browser engine & menu bar shell — unmodified genuine Google Chrome running on an offscreen virtual display, with ScreenCaptureKit live preview, instant human takeover, and 0 MB idle sleep.**
 
-[![Release](https://img.shields.io/github/v/release/nyaaorick/stealth-browser?style=flat-square&color=FF703D&labelColor=1B2029)](https://github.com/nyaaorick/stealth-browser/releases/latest)
-[![Apple Notarized](https://img.shields.io/badge/Apple-Notarized%20%26%20Stapled-1B2029?style=flat-square&labelColor=1B2029&color=1B2029)](https://github.com/nyaaorick/stealth-browser/releases/latest)
-[![Homebrew Cask](https://img.shields.io/badge/Homebrew-Cask-FF703D?style=flat-square&labelColor=1B2029)](https://github.com/nyaaorick/homebrew-tap)
-[![Platform](https://img.shields.io/badge/macOS-Apple%20Silicon-1B2029?style=flat-square&labelColor=1B2029)](https://github.com/nyaaorick/stealth-browser/releases/latest)
+[![Release](https://img.shields.io/github/v/release/pixelpsyche/stealth-browser?style=flat-square&color=FF703D&labelColor=1B2029)](https://github.com/pixelpsyche/stealth-browser/releases/latest)
+[![Apple Notarized](https://img.shields.io/badge/Apple-Notarized%20%26%20Stapled-1B2029?style=flat-square&labelColor=1B2029&color=1B2029)](https://github.com/pixelpsyche/stealth-browser/releases/latest)
+[![Homebrew Cask](https://img.shields.io/badge/Homebrew-Cask-FF703D?style=flat-square&labelColor=1B2029)](https://github.com/pixelpsyche/homebrew-tap)
+[![Platform](https://img.shields.io/badge/macOS-Apple%20Silicon-1B2029?style=flat-square&labelColor=1B2029)](https://github.com/pixelpsyche/stealth-browser/releases/latest)
 [![Engine](https://img.shields.io/badge/Engine-Genuine%20Chrome-1B2029?style=flat-square&labelColor=1B2029)](#architecture)
 [![License](https://img.shields.io/badge/License-MIT-1B2029?style=flat-square&labelColor=1B2029)](./LICENSE)
-[![Stars](https://img.shields.io/github/stars/nyaaorick/stealth-browser?style=flat-square&color=1B2029&labelColor=1B2029)](https://github.com/nyaaorick/stealth-browser/stargazers)
+[![Stars](https://img.shields.io/github/stars/pixelpsyche/stealth-browser?style=flat-square&color=1B2029&labelColor=1B2029)](https://github.com/pixelpsyche/stealth-browser/stargazers)
 
-[Download macOS DMG](https://github.com/nyaaorick/stealth-browser/releases/latest) · [Homebrew Cask](https://github.com/nyaaorick/homebrew-tap) · [Website](https://nyaaorick.github.io/stealth-browser/) · [Quick Start](#quick-start) · [Use with AI Agents](#use-with-ai-agents) · [Architecture](#architecture) · [简体中文](./README.zh-CN.md)
+[Download macOS DMG](https://github.com/pixelpsyche/stealth-browser/releases/latest) · [Homebrew Cask](https://github.com/pixelpsyche/homebrew-tap) · [Website](https://pixelpsyche.github.io/stealth-browser/) · [Quick Start](#quick-start) · [Use with AI Agents](#use-with-ai-agents) · [Architecture](#architecture) · [简体中文](./README.zh-CN.md)
 
 <br />
 
@@ -49,7 +49,7 @@ Most browser automation setups force an ugly trade-off: **headless browsers** le
 Install **`Stealth Pilot.app`** and link the **`sb`** CLI automatically in one command:
 
 ```sh
-brew install --cask nyaaorick/tap/stealth-pilot
+brew install --cask pixelpsyche/tap/stealth-pilot
 ```
 
 Launch **Stealth Pilot** from `/Applications`, open the **Gear** menu → **Install Chrome Kernel** (or run any `sb` command) to fetch and SHA-256 verify genuine Google Chrome (`EQHXZ8M8AV`), and use **Gear menu → Check for Updates…** for built-in **Sparkle 2** automatic updates.
@@ -64,7 +64,7 @@ sb stop          # checkpoint tabs and exit to 0 MB RAM
 
 ### Option 2: Direct macOS DMG
 
-1. Download the latest DMG (`Stealth-Pilot-*-arm64.dmg` / `Stealth Pilot.dmg`) from [**GitHub Releases**](https://github.com/nyaaorick/stealth-browser/releases/latest).
+1. Download the latest DMG (`Stealth-Pilot-*-arm64.dmg` / `Stealth Pilot.dmg`) from [**GitHub Releases**](https://github.com/pixelpsyche/stealth-browser/releases/latest).
 2. Drag **`Stealth Pilot.app`** into `/Applications` and launch it from the menu bar.
 3. Click the **Gear** menu → **Install sb CLI** to link `/usr/local/bin/sb`.
 
@@ -75,7 +75,7 @@ sb stop          # checkpoint tabs and exit to 0 MB RAM
 Requires **Node.js >= 20**, **Xcode Command Line Tools** (`clang`, `swiftc`), and `/Applications/Google Chrome.app` on macOS Apple Silicon (`darwin/arm64`).
 
 ```sh
-git clone https://github.com/nyaaorick/stealth-browser.git
+git clone https://github.com/pixelpsyche/stealth-browser.git
 cd stealth-browser
 npm install
 npm run sync-chrome -- --force   # stages unmodified Google Chrome.app into browser/kernel/engine.noindex/
