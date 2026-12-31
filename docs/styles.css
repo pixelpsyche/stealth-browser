@@ -510,7 +510,7 @@ figcaption svg { width: 1.32em; color: var(--orange); flex: none }
 .lead { font-size: clamp(16px,1.25vw,22px); line-height: 1.5; text-wrap: pretty }
 .lead p, .columns p, .learn, .compare-head p, .sp-footer { color: var(--muted) }
 .lead p { margin-top: 1em }
-.intro-card { display: grid; grid-template-columns: 46% 46%; align-items: center; gap: 8%; padding: var(--pad) }
+.intro-card { display: grid; grid-template-columns: 46% 46%; align-items: center; column-gap: 8%; row-gap: clamp(32px, 3.6vw, 52px); padding: var(--pad) }
 .stage { display: grid; place-items: center; min-width: 0 }
 .architecture-stage { aspect-ratio: 1.02; background: radial-gradient(closest-side,#ff8c634d,transparent) }
 .stage .monitor { position: relative; inset: auto; translate: none; --host-width: 85cqw }
@@ -520,6 +520,69 @@ figcaption svg { width: 1.32em; color: var(--orange); flex: none }
 .watch .watch-status { text-align: center; background: #f1f1f1; color: #141414; font-size: .9em; padding: .16em }
 .switcher { margin-top: 1.8em; gap: .5em; font-size: clamp(13px,1vw,17px) }
 .switcher .button { padding: .75em 1em }
+.gate-panel {
+  grid-column: 1 / -1;
+  background: var(--paper);
+  border-radius: 16px;
+  padding: clamp(18px, 2vw, 28px);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--ink) 8%, transparent);
+}
+.gate-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .65rem 1.25rem;
+  padding-bottom: 1rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid color-mix(in oklab, var(--ink) 8%, transparent);
+}
+.gate-summary { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem }
+.gate-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--ok);
+  box-shadow: 0 0 0 4px color-mix(in oklab, var(--ok) 18%, transparent);
+  flex: none;
+}
+.gate-head h3 { font-size: clamp(15px, 1.05vw, 17px); font-weight: 600; letter-spacing: -.015em }
+.gate-cmd {
+  font-size: 12px;
+  padding: .22em .62em;
+  border-radius: 99px;
+  background: color-mix(in oklab, var(--ink) 6%, transparent);
+  color: var(--muted);
+}
+.gate-env { font: 12px/1.4 var(--mono); color: var(--muted) }
+.gate-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.gate-grid li {
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--stone);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--ink) 6%, transparent);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.gate-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px }
+.gate-top strong { font-size: 14px; font-weight: 600; letter-spacing: -.01em }
+.gate-pass {
+  font: 600 12px/1.2 var(--mono);
+  color: var(--ok);
+  padding: .24em .58em;
+  border-radius: 99px;
+  background: color-mix(in oklab, var(--ok) 12%, transparent);
+  white-space: nowrap;
+}
+.gate-grid p { font-size: 13px; line-height: 1.45; color: var(--muted) }
 .local-card { display: grid; align-items: center; padding: var(--pad) }
 .local-inner { width: min(100%, 55rem); margin-inline: auto }
 .local-card code { font-size: .84em; letter-spacing: -.045em }
@@ -683,7 +746,7 @@ figcaption svg { width: 1.32em; color: var(--orange); flex: none }
 @media (max-width: 1100px) {
   .pitch .button { padding-inline: 1em }
   .compatibility { font-size: 1rem }
-  .intro-card { grid-template-columns: 48% 48%; gap: 4% }
+  .intro-card { grid-template-columns: 48% 48%; column-gap: 4% }
   .stage .monitor { --host-width: 95cqw }
 }
 @media (max-width: 1020px) {
@@ -695,6 +758,7 @@ figcaption svg { width: 1.32em; color: var(--orange); flex: none }
   .compatibility { flex-wrap: wrap; gap: 1.25em 2em }
   .compatibility span { width: 100%; text-align: center }
   .intro-card .lead { grid-row: 1 }
+  .gate-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) }
   .architecture-stage { width: 100%; max-width: 480px; margin: auto; aspect-ratio: .92 }
   .scripting-card::before { inset: 49% 0 0 45%; mask-image: linear-gradient(transparent,#000 28%) }
   .code-panel { width: 100%; min-height: 330px }
@@ -720,6 +784,7 @@ figcaption svg { width: 1.32em; color: var(--orange); flex: none }
   .compatibility { font-size: .94rem; gap: 1em 1.25em }
   .columns { grid-template-columns: 1fr; gap: 36px }
   .columns .line { width: 46px }
+  .gate-grid { grid-template-columns: minmax(0, 1fr) }
   .columns h3 { margin-top: .92em }
   .signup { display: grid; grid-template-columns: minmax(0,1fr); gap: 1.4rem }
   .signup h2 { max-width: 13em }

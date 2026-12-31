@@ -174,6 +174,61 @@
           <button class="button" data-preview="watch" aria-pressed="false" data-i18n="watch">Terminal Watch</button>
         </div>
       </div>
+
+      <div class="gate-panel" aria-labelledby="gate-heading">
+        <div class="gate-head">
+          <div class="gate-summary">
+            <span class="gate-dot" aria-hidden="true"></span>
+            <h3 id="gate-heading" data-i18n="gate.heading">50 / 50 release-gate checks passed</h3>
+            <code class="gate-cmd">sb doctor --fingerprint --strict</code>
+          </div>
+          <span class="gate-env" data-i18n="gate.env">Chrome 159.0.8154.108 · Apple M4 Metal · 1440×900@2x P3</span>
+        </div>
+        <ul class="gate-grid">
+          <li>
+            <div class="gate-top">
+              <strong>Sannysoft</strong>
+              <span class="gate-pass" data-i18n="gate.sannyBadge">✓ Clean</span>
+            </div>
+            <p data-i18n="gate.sannyDesc">0 warnings · 0 failed rows on bot.sannysoft.com</p>
+          </li>
+          <li>
+            <div class="gate-top">
+              <strong>Rebrowser</strong>
+              <span class="gate-pass" data-i18n="gate.rebrowserBadge">✓ 15 / 15 Green</span>
+            </div>
+            <p data-i18n="gate.rebrowserDesc">0 red · 0 yellow · runtimeEnableLeak, headless &amp; nativeTampering green</p>
+          </li>
+          <li>
+            <div class="gate-top">
+              <strong>Device &amp; Browser Info</strong>
+              <span class="gate-pass">✓ isBot: false</span>
+            </div>
+            <p data-i18n="gate.dabiDesc">Clean human verdict on are_you_a_bot · 0 automation flags</p>
+          </li>
+          <li>
+            <div class="gate-top">
+              <strong>CreepJS</strong>
+              <span class="gate-pass">✓ 0% Headless · 0% Stealth</span>
+            </div>
+            <p data-i18n="gate.creepDesc">ServiceWorker UA &amp; userAgentData report genuine Google Chrome 159</p>
+          </li>
+          <li>
+            <div class="gate-top">
+              <strong>BrowserLeaks</strong>
+              <span class="gate-pass">✓ Google Chrome · Desktop</span>
+            </div>
+            <p data-i18n="gate.leaksDesc">HTTP Sec-CH-UA, background tabs, Dedicated &amp; Shared Workers aligned</p>
+          </li>
+          <li>
+            <div class="gate-top">
+              <strong data-i18n="gate.hwTitle">Hardware &amp; Geo</strong>
+              <span class="gate-pass">✓ Touch ID · Widevine · P3</span>
+            </div>
+            <p data-i18n="gate.hwDesc">webdriver false · 5-context timezone sync · 0 non-proxied WebRTC UDP</p>
+          </li>
+        </ul>
+      </div>
     </section>
 
     <!-- One MonitorView hierarchy, hosted in an NSPopover or a titled utility panel. -->
